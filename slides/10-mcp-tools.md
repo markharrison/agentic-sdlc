@@ -61,7 +61,7 @@ const tools = [
     <section class="lane client">
       <CopilotIcon class="lane-icon brand-icon" aria-hidden="true" />
       <div class="lane-name">GitHub Copilot</div>
-      <div class="client-port">MCP client</div>
+      <div class="lane-port client-port">MCP client</div>
       <div class="bubble prompt step-1" v-text="examplePrompt" />
     </section>
     <div class="flow mcp-flow">
@@ -85,6 +85,7 @@ const tools = [
       </div>
     </div>
     <section class="lane server">
+      <div class="lane-port server-port">MCP server</div>
       <div class="server-head">
         <div class="server-badge">
           <McpIcon class="server-icon" aria-hidden="true" />
@@ -186,10 +187,9 @@ const tools = [
   padding-right: 22px;
 }
 
-.client-port {
+.lane-port {
   position: absolute;
   top: 50%;
-  right: -14px;
   display: grid;
   place-items: center;
   width: 28px;
@@ -202,6 +202,14 @@ const tools = [
   font-size: 15px;
   line-height: 1;
   writing-mode: vertical-rl;
+}
+
+.client-port {
+  right: -14px;
+}
+
+.server-port {
+  left: -14px;
 }
 
 .bubble {
@@ -321,6 +329,7 @@ const tools = [
 }
 
 .server {
+  position: relative;
   align-items: stretch;
   gap: 10px;
   text-align: left;

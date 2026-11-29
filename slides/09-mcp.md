@@ -20,9 +20,9 @@ const toolFlowX = apiX - toolFlowWidth
 
 const clients = [
   { label: 'GitHub Copilot', y: 80, logo: true },
-  { label: 'Client 2', y: 200 },
-  { label: 'Client 3', y: 320 },
-  { label: 'Client n', y: 500 },
+  { label: 'App 2', y: 200 },
+  { label: 'App 3', y: 320 },
+  { label: 'App n', y: 500 },
 ]
 
 const apis = [
@@ -141,12 +141,12 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
       <template v-if="client.logo">
         <CopilotIcon class="brand-icon" :x="clientX + 14" :y="client.y - 18" width="36" height="36" aria-hidden="true" />
         <text class="node-label brand-label" :x="clientX + 60" :y="client.y" dominant-baseline="central" v-text="client.label" />
-        <text class="node-role" :x="clientX + 60" :y="client.y + 21">MCP client</text>
       </template>
-      <template v-else>
-        <text class="node-label" :x="clientX + 20" :y="client.y + 8" v-text="client.label" />
-        <text class="node-role" :x="clientX + boxWidth - 16" :y="client.y + 6" text-anchor="end">MCP client</text>
-      </template>
+      <text v-else class="node-label" :x="clientX + 20" :y="client.y + 8" v-text="client.label" />
+      <g class="node-role" :transform="`translate(${clientEdge - 16} ${client.y + (client.logo ? 21 : 6)})`">
+        <rect x="-82" y="-17" width="92" height="24" rx="12" />
+        <text text-anchor="end">MCP client</text>
+      </g>
     </g>
     <text class="ellipsis extra-client" :x="clientX + boxWidth / 2" y="420" text-anchor="middle">⋮</text>
     <g text-anchor="middle">
@@ -161,14 +161,17 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
     </g>
     <g v-for="api in apis" :key="api.label" class="node">
       <rect :x="apiX" :y="api.y - boxHeight / 2" :width="boxWidth" :height="boxHeight" rx="6" />
-      <text class="node-label" :x="apiX + 20" :y="api.y + 8" v-text="api.label" />
-      <text class="node-role" :x="apiX + boxWidth - 16" :y="api.y + 6" text-anchor="end">MCP server</text>
+      <g class="node-role" :transform="`translate(${apiX + 16} ${api.y + 6})`">
+        <rect y="-17" width="92" height="24" rx="12" />
+        <text x="10" text-anchor="start">MCP server</text>
+      </g>
+      <text class="node-label" :x="apiX + boxWidth - 16" :y="api.y + 8" text-anchor="end" v-text="api.label" />
     </g>
     <text class="ellipsis" :x="apiX + boxWidth / 2" y="450" text-anchor="middle">⋮</text>
   </svg>
   <div class="mcp-captions">
     <p class="caption caption-0"><span class="caption-lead">Before MCP: APIs</span> - every API needs its own custom integration</p>
-    <p class="caption caption-1"><span class="caption-lead">Before MCP: APIs</span> - n Clients × m APIs = n × m Integrations to build and maintain</p>
+    <p class="caption caption-1"><span class="caption-lead">Before MCP: APIs</span> - n Apps × m APIs = n × m Integrations to build and maintain</p>
     <p class="caption caption-2"><UsbIcon class="usb-icon" aria-hidden="true" /><span><span class="caption-lead">With MCP</span> - one common interface, like USB: plug in compatible clients and services</span></p>
     <p class="caption caption-3"><span class="caption-lead">MCP tools</span> - discover what each service offers, then invoke a tool through the same interface</p>
   </div>
@@ -294,7 +297,7 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
   font-weight: 700;
 }
 
-.node rect {
+.node > rect {
   fill: #171e24;
   stroke: #d5d9dc;
   stroke-width: 1;
@@ -327,6 +330,11 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
   font-size: 15px;
   opacity: 0;
   transition: opacity 0.6s ease;
+}
+
+.node-role rect {
+  fill: #0b2a39;
+  stroke: var(--stack-cyan);
 }
 
 .mcp-active .node-role {
