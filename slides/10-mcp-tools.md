@@ -68,16 +68,20 @@ const tools = [
       <div class="arrow to-left">
         <div class="arrow-label">Discover tools</div>
         <div class="line">
-          <span class="discovery-plug" aria-hidden="true"><PlugIcon class="plug-icon" /></span>
+          <span class="mcp-plug" aria-hidden="true"><PlugIcon class="plug-icon" /></span>
         </div>
       </div>
       <div class="arrow to-right step-2">
         <div class="arrow-label">Invoke</div>
-        <div class="line" />
+        <div class="line">
+          <span class="mcp-plug" aria-hidden="true"><PlugIcon class="plug-icon" /></span>
+        </div>
       </div>
       <div class="arrow to-left step-3">
         <div class="arrow-label">Result</div>
-        <div class="line" />
+        <div class="line">
+          <span class="mcp-plug" aria-hidden="true"><PlugIcon class="plug-icon" /></span>
+        </div>
       </div>
     </div>
     <section class="lane server">
@@ -258,7 +262,7 @@ const tools = [
   color: #dfe5ec;
 }
 
-.discovery-plug {
+.mcp-plug {
   position: absolute;
   top: 50%;
   left: 50%;
