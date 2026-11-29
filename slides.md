@@ -45,21 +45,29 @@ src: ./slides/08-primitives.md
 ---
 
 ---
-src: ./slides/09-awesome-copilot.md
+src: ./slides/09-mcp.md
 ---
 
 ---
-src: ./slides/10-hyper-velocity-engineering.md
+src: ./slides/10-mcp-tools.md
 ---
 
 ---
-src: ./slides/11-custom-agents-lab.md
+src: ./slides/11-awesome-copilot.md
 ---
 
 ---
-src: ./slides/12-demos.md
+src: ./slides/12-hyper-velocity-engineering.md
 ---
 
 ---
-src: ./slides/13-closing.md
+src: ./slides/13-custom-agents-lab.md
+---
+
+---
+src: ./slides/14-demos.md
+---
+
+---
+src: ./slides/15-closing.md
 ---

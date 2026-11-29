@@ -103,7 +103,10 @@ const spokes = [
       <span class="wave-mcp-mark"><StackIcon name="mcp" /><small>MCP</small></span>
     </div>
     <div class="wave-service-plugs" aria-hidden="true"><PlugIcon /><PlugIcon /><span>...</span><PlugIcon /></div>
-    <div class="wave-services">MCP Services<ul><li>Knowledge</li><li>Tools</li></ul></div>
+    <div class="wave-services">
+      MCP Services (aka Tools):
+      <ul><li>Actions</li><li>Knowledge</li></ul>
+    </div>
   </div>
 </div>
 
