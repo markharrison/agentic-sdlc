@@ -98,8 +98,7 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
 ::default::
 
 <div class="mcp-slide" :class="['mcp-step-' + $clicks, { 'mcp-active': $clicks >= 2 }]">
-  <svg class="mcp-diagram" viewBox="0 0 1316 560" role="img" aria-labelledby="mcp-title mcp-desc">
-    <title id="mcp-title">From n by m API integrations to MCP</title>
+  <svg class="mcp-diagram" viewBox="0 0 1316 560" role="img" aria-label="From n by m API integrations to MCP" aria-describedby="mcp-desc">
     <desc id="mcp-desc">
       Before MCP, one client needs a separate integration for each API it uses to access
       actions or knowledge. Adding more clients gives n times m integrations.

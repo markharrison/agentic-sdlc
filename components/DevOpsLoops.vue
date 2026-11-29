@@ -12,9 +12,9 @@ const id = useId();
     class="devops-loops"
     viewBox="0 0 620 440"
     role="img"
-    :aria-labelledby="`${id}-title ${id}-description`"
+    aria-label="Inner and outer development loops"
+    :aria-describedby="`${id}-description`"
   >
-    <title :id="`${id}-title`">Inner and outer development loops</title>
     <desc :id="`${id}-description`">
       The outer lifecycle connects Plan &amp; Design, Code and Test, Build and
       Test, Release and Deploy, and Operate, with feedback from operations to
