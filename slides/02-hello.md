@@ -24,6 +24,7 @@ import avatar from './images/avatar.png'
   <p class="hello-name">MARK HARRISON</p>
   <p>Microsoft - Developer SE</p>
   <p class="deck-email"><a href="mailto:mark.harrison@microsoft.com">mark.harrison@microsoft.com</a></p>
+    <p class="deck-email"><a href="mailto:ukdevse@microsoft.com">ukdevse@microsoft.com</a></p>
 </div>
 
 <img
