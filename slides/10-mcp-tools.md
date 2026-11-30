@@ -463,12 +463,4 @@ const tools = [
 }
 </style>
 
-<!--
-Let's zoom in on one MCP connection: GitHub Copilot and the GitHub MCP server. The server exposes tools, each with a name and a description of what it does. Some tools provide knowledge, such as searching code. Others perform actions, such as creating an issue. The client discovers these tools when it connects.
-
-[click] When you ask Copilot something, the client sends your prompt to the AI model along with the list of available tools and their descriptions. The descriptions help the model choose the right tool.
-
-[click] The AI decides whether it needs a tool. If it does, it replies with a tool call, here create_issue. Copilot invokes that tool on the MCP server.
-
-[click] The server returns the result to Copilot, which passes it back to the model. The model can request another tool call or send an answer back to Copilot, which shows it to the user. The user can then follow up.
--->
+ 
