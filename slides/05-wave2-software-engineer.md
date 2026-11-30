@@ -110,14 +110,6 @@ const spokes = [
   </div>
 </div>
 
-<!--
-Start with the reusable inner/outer-loop component, software engineer, Agent HQ and agentic ring visible.
-Click 1: the agent fleet and its explanation enter from the left.
-Click 2: models enter from the left; instructions, skills, integrations and MCP services enter from the right.
-The initial screen and two builds follow the supplied reference graphics, retaining the current lifecycle labels.
-All pictograms and logos are imported; the central lifecycle is the shared DevOpsLoops component.
-Use Right Arrow or click the diagram to advance; Left Arrow reverses each build.
--->
 
 <style scoped>
 .wave-software-engineer {

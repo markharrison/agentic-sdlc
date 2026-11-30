@@ -46,12 +46,7 @@ import robotChess from './images/robot-chess.jpg'
   </div>
 </div>
 
-<!--
-Wave 1 is visible initially, with Copilot on the development loop.
-Click once to reveal Wave 2 and four additional Copilot markers across the lifecycle.
--->
-
-<style scoped>
+ <style scoped>
 .github-ai-title {
   font-size: 44px;
 }
