@@ -1,7 +1,7 @@
 ---
 title: Model Context Protocol
 layout: content
-clicks: 4
+clicks: 5
 ---
 
 <script setup lang="ts">
@@ -9,6 +9,7 @@ import McpIcon from '~icons/octicon/mcp-24'
 import UsbIcon from '~icons/ph/usb'
 import PlugIcon from '~icons/fluent/plug-disconnected-28-filled'
 import CopilotIcon from '~icons/logos/github-copilot'
+import ShieldIcon from '~icons/ph/shield-check-fill'
 
 const clientX = 20
 const apiX = 1046
@@ -108,7 +109,8 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
       A governance ring represents policies around MCP connections: allow or deny
       services and tools, monitor usage, protect sensitive data, and grant only the
       permissions each task needs. Clients, servers and gateways enforce these
-      policies, not MCP itself.
+      policies, not MCP itself. An MCP gateway puts those controls in one place:
+      every client connects through it to reach approved services.
     </desc>
     <defs>
       <filter id="mcp-hub-glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -139,9 +141,14 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
       <McpIcon class="hub-icon" :x="hub.x - 34" :y="hub.y - 56" width="68" height="68" aria-hidden="true" />
       <text class="hub-label" :x="hub.x" :y="hub.y + 50" text-anchor="middle">MCP</text>
     </g>
-    <g v-if="$clicks >= 4" class="governance-ring">
+    <g v-if="$clicks === 4" class="governance-ring">
       <ellipse :cx="hub.x + hub.r - 4" :cy="hub.y + 10" rx="22" ry="124" />
       <text :x="hub.x + 30" :y="hub.y - 132" text-anchor="middle">Governance</text>
+    </g>
+    <g v-if="$clicks >= 5" class="mcp-gateway">
+      <rect :x="hub.x + hub.r - 17" :y="hub.y - 114" width="26" height="248" rx="8" />
+      <ShieldIcon :x="hub.x - 86" :y="hub.y - 154" width="28" height="28" aria-hidden="true" />
+      <text :x="hub.x - 52" :y="hub.y - 132">MCP Gateway</text>
     </g>
     <g v-for="(client, index) in clients" :key="client.label" class="node" :class="{ 'extra-client': index > 0 }">
       <rect :x="clientX" :y="client.y - boxHeight / 2" :width="boxWidth" :height="boxHeight" rx="6" />
@@ -182,6 +189,7 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
     <p class="caption caption-2"><UsbIcon class="usb-icon" aria-hidden="true" /><span><span class="caption-lead">With MCP</span> - one common interface, like USB: plug in compatible clients and services</span></p>
     <p class="caption caption-3"><span class="caption-lead">MCP tools</span> - discover what each service offers, then invoke a tool through the same interface</p>
     <p class="caption caption-4"><span class="caption-lead">Governance</span> - Allow / deny &middot; Monitor usage &middot; Data protection &middot; Least-privilege access</p>
+    <p class="caption caption-5"><span class="caption-lead">MCP Gateway</span> - one controlled entry point: Approved tools &middot; Central auth &middot; Audit logging</p>
   </div>
 </div>
 
@@ -208,6 +216,22 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
 }
 
 .governance-ring text {
+  fill: var(--stack-yellow);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.mcp-gateway rect {
+  fill: rgb(255 203 0 / 22%);
+  stroke: var(--stack-yellow);
+  stroke-width: 3;
+}
+
+.mcp-gateway svg {
+  color: var(--stack-yellow);
+}
+
+.mcp-gateway text {
   fill: var(--stack-yellow);
   font-size: 24px;
   font-weight: 600;
@@ -397,7 +421,8 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
 .mcp-step-1 .caption-1,
 .mcp-step-2 .caption-2,
 .mcp-step-3 .caption-3,
-.mcp-step-4 .caption-4 {
+.mcp-step-4 .caption-4,
+.mcp-step-5 .caption-5 {
   opacity: 1;
 }
 
