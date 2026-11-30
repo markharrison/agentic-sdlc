@@ -14,6 +14,10 @@ import PackageIcon from '~icons/ph/package-fill'
 ::default::
 
 <div class="primitives-slide">
+  <p class="deck-email">
+    <a href="https://github.com/microsoftnorman/customize-your-repo-with-github-copilot" target="_blank" rel="noopener noreferrer">https://github.com/microsoftnorman/customize-your-repo-with-github-copilot</a>
+  </p>
+
   <div class="primitives-list">
     <div class="primitive-item">
       <div><span class="primitive-name">Custom Agents</span> - Specialized AI personas with defined behaviours</div>
@@ -58,6 +62,10 @@ import PackageIcon from '~icons/ph/package-fill'
   color: #f4f7fb;
   font-size: 24px;
   line-height: 1.35;
+}
+
+.primitives-list {
+  margin-top: 16px;
 }
 
 .primitive-item {

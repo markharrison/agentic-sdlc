@@ -3,7 +3,10 @@ theme: default
 title: Agentic SDLC
 titleTemplate: '%s'
 info: |
-  An editable, multi-file presentation of the Agentic SDLC.
+  ## Agentic SDLC
+
+  Mark Harrison\
+  <mark.harrison@microsoft.com>
 author: ""
 colorSchema: dark
 aspectRatio: 16/9
