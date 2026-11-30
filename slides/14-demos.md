@@ -19,9 +19,7 @@ import fireworks from './images/fireworks.jpg'
   position="35% center"
 />
 
-<p class="deck-email">
-  <a href="mailto:mark.harrison@microsoft.com">mark.harrison@microsoft.com</a>
-</p>
+<p class="deck-email"><a href="mailto:mark.harrison@microsoft.com">mark.harrison@microsoft.com</a><br><a href="mailto:ukdevse@microsoft.com">ukdevse@microsoft.com</a></p>
 
 ::footer-left::
 
