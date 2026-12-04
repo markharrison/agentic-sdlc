@@ -5,9 +5,6 @@ clicks: 2
 ---
 
 <script setup lang="ts">
-import SpecsIcon from '~icons/carbon/document-requirements'
-import EngineerIcon from '~icons/uix-solid/devops-engineer'
-import ArrowRightIcon from '~icons/ph/arrow-right-thin'
 import AttachmentIcon from '~icons/ph/paperclip'
 import SendIcon from '~icons/ph/paper-plane-right'
 import InstructionsIcon from '~icons/ph/book-bookmark-fill'
@@ -38,11 +35,7 @@ const spokes = [
 ::default::
 
 <div class="wave-software-engineer">
-  <div class="wave-specs" aria-label="Specifications for the software engineer">
-    <div><SpecsIcon /><span>Specs</span></div>
-    <ArrowRightIcon class="wave-specs-arrow" />
-    <div class="wave-engineer" aria-hidden="true"><EngineerIcon /></div>
-  </div>
+  <SpecsToEngineer class="wave-specs" />
 
   <div class="wave-layer wave-orbit" role="group" aria-label="Agentic layer around the software lifecycle">
     <svg viewBox="0 0 1440 810" class="wave-orbit-art" aria-hidden="true">
@@ -139,39 +132,6 @@ const spokes = [
   position: absolute;
   top: 103px;
   left: 155px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.wave-specs > div:first-child {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  font-size: 16px;
-}
-
-.wave-specs > div:first-child > svg {
-  width: 48px;
-  height: 54px;
-}
-
-.wave-specs-arrow {
-  width: 44px;
-  height: 32px;
-  margin-top: -14px;
-}
-
-.wave-engineer {
-  width: 80px;
-  height: 90px;
-}
-
-.wave-engineer > svg {
-  display: block;
-  width: 80px;
-  height: 90px;
 }
 
 .wave-orbit-art,

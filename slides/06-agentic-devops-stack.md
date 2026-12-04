@@ -1,7 +1,7 @@
 ---
 title: The Agentic DevOps Stack
 layout: diagram
-clicks: 10
+clicks: 11
 ---
 
 ::title::
@@ -11,16 +11,16 @@ clicks: 10
 ::default::
 
 <div class="devops-stack devops-foundation">
-  <div v-click="6" class="agent-layer" role="group" aria-label="Agent layer">
+  <div v-click="8" class="agent-layer" role="group" aria-label="Agent layer">
     <div class="agent-band"></div>
-    <div v-click="8" class="agent-card workflow-agent">
+    <div v-click="10" class="agent-card workflow-agent">
       <StackIcon name="workflows" />
       <span>Agentic<br>Workflows</span>
     </div>
-    <div v-click="7" class="agent-card custom-agents">
+    <div v-click="9" class="agent-card custom-agents">
       <span>Custom Agents</span>
     </div>
-    <div v-click="7" class="agent-card partner-agents">
+    <div v-click="9" class="agent-card partner-agents">
       <span>Partner Agents</span>
       <StackIcon name="openai" />
       <StackIcon name="claude" />
@@ -48,7 +48,7 @@ clicks: 10
   </div>
 
   <div class="agent-connections" aria-label="Agentic layer connections">
-    <div class="agentic-label">Agentic layer</div>
+    <div v-click="8" class="agentic-label agentic-details">Agentic layer</div>
     <svg class="connection-lines" viewBox="0 0 1440 810" fill="none" aria-hidden="true">
       <defs>
         <filter id="foundation-arrow-glow" filterUnits="userSpaceOnUse" x="32" y="170" width="1384" height="66">
@@ -58,12 +58,12 @@ clicks: 10
       <path class="arrow-halo" d="M66 203H1380" filter="url(#foundation-arrow-glow)" />
       <path class="arrow-shaft" d="M66 203H1380M78 196L66 203L78 210M1368 196L1380 203L1368 210" />
       <g class="connection-stems">
-        <path d="M720 155V203" />
+        <path v-click="8" class="agentic-details" d="M720 155V203" />
         <path d="M720 209V350" />
         <path v-if="$clicks > 0" d="M184 209V350M452 209V350M988 209V350M1256 209V350" />
       </g>
       <g class="connection-dots">
-        <circle cx="720" cy="174" r="5" />
+        <circle v-click="8" class="agentic-details" cx="720" cy="174" r="5" />
         <circle cx="720" cy="267" r="5" />
         <template v-if="$clicks > 0">
           <circle cx="184" cy="267" r="5" />
@@ -75,7 +75,7 @@ clicks: 10
     </svg>
   </div>
 
-  <div class="integrations" aria-label="Integrations">
+  <div v-click="8" class="integrations agentic-details" aria-label="Integrations">
     <span>Integrations</span>
     <span class="mcp-mark"><StackIcon name="mcp" /><small>MCP</small></span>
   </div>
@@ -124,7 +124,7 @@ clicks: 10
           </div>
         </div>
         <div v-show="$clicks >= 5" v-click="5" class="tool-card developer-platform-card" role="group" aria-label="Microsoft Developer tools and Azure Platform Services across all five pillars"><StackIcon name="azure" /><span>Microsoft Developer tools and Azure Platform Services</span></div>
-        <div v-show="$clicks >= 10" v-click="10" class="tool-card governance-summary" role="group" aria-label="Governance, Security and Cost foundation">
+        <div v-show="$clicks >= 7" v-click="7" class="tool-card governance-summary" role="group" aria-label="Governance, Security and Cost foundation">
           <carbon-document-security class="stack-icon" aria-hidden="true" />
           <span>Governance, Security and Cost</span>
         </div>
@@ -156,7 +156,7 @@ clicks: 10
 
   <DevOpsLoops v-if="$clicks === 0" style="position: absolute; top: 315px; left: 410px; width: 600px" />
 
-  <div v-show="$clicks < 10" v-click="9" class="governance-foundation" role="group" aria-label="Governance, Security and Cost foundation">
+  <div v-show="$clicks < 7" v-click="6" class="governance-foundation" role="group" aria-label="Governance, Security and Cost foundation">
     <div class="governance-heading">
       <carbon-document-security class="stack-icon" aria-hidden="true" />
       <span>Governance, Security and Cost</span>
@@ -176,4 +176,20 @@ clicks: 10
       <div class="tool-card"><carbon-currency-dollar class="stack-icon" aria-hidden="true" /><span>FinOps</span></div>
     </div>
   </div>
+
+  <svg v-click="11" class="connection-lines" viewBox="0 0 1440 810" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" role="img" aria-label="Outer DevOps loop: from planning through operations, with feedback returning to planning">
+    <path d="M314 383H378M368 376L378 383L368 390" />
+    <path d="M534 383H598M588 376L598 383L588 390" />
+    <path d="M806 383H870M860 376L870 383L860 390" />
+    <path d="M1118 383H1182M1172 376L1182 383L1172 390" />
+    <path d="M1320 383H1384Q1408 383 1408 407V554Q1408 598 1364 598H76Q32 598 32 554V407Q32 383 56 383H90M82 377L90 383L82 389" />
+  </svg>
+
+  <SpecsToEngineer style="position: absolute; top: 134px; left: 494px; transform: translate(-50%, -50%) scale(0.85)" />
 </div>
+
+<style scoped>
+.agentic-details {
+  transition: opacity 450ms ease;
+}
+</style>
