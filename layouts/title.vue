@@ -17,6 +17,9 @@ import SlideFrame from './SlideFrame.vue'
       <slot name="title" />
     </template>
     <slot />
+    <template v-if="$slots.footer" #footer-left>
+      <slot name="footer" />
+    </template>
   </SlideFrame>
 </template>
 

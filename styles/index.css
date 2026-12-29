@@ -82,9 +82,14 @@
   pointer-events: none;
 }
 
-.deck-footer-email {
+.deck-footer-email,
+.deck-updated {
   margin-left: auto;
   color: var(--deck-muted-text);
+}
+
+.deck-updated {
+  margin-left: calc(var(--deck-margin-x) - 24px);
 }
 
 .deck-footer a {

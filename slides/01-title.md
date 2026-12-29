@@ -7,6 +7,9 @@ layout: title
 import titleBackground from './images/title.jpg'
 import titleLogos from './images/title-logos.png'
 import microsoftLogo from './images/microsoft-logo.svg'
+
+declare const __DECK_UPDATED__: string
+const deckUpdated = typeof __DECK_UPDATED__ === 'string' ? __DECK_UPDATED__ : ''
 </script>
 
 ::title::
@@ -30,3 +33,7 @@ Developer SE
 ::logos::
 
 <img :src="titleLogos" alt="Visual Studio, GitHub and Microsoft Azure" />
+
+::footer::
+
+<span v-if="deckUpdated" class="deck-updated">Updated: {{ deckUpdated }}</span>
