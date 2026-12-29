@@ -38,8 +38,9 @@ const spokes = [
   <SpecsToEngineer class="wave-specs" />
 
   <div class="wave-layer wave-orbit" role="group" aria-label="Agentic layer around the software lifecycle">
-    <svg viewBox="0 0 1440 810" class="wave-orbit-art" aria-hidden="true">
-      <ellipse cx="720" cy="520" rx="370" ry="245" class="wave-orbit-ring" />
+    <svg viewBox="0 0 1440 810" class="wave-orbit-art" fill="none" aria-hidden="true">
+      <ellipse cx="720" cy="520" rx="370" ry="245" class="agentic-layer-halo" />
+      <ellipse cx="720" cy="520" rx="370" ry="245" class="agentic-layer-line" />
       <g v-for="(spoke, index) in spokes" :key="index">
         <line :x1="spoke.x1" :y1="spoke.y1" :x2="spoke.x2" :y2="spoke.y2" class="wave-spoke" />
         <circle :cx="spoke.cx" :cy="spoke.cy" r="4.5" class="wave-spoke-dot" />
@@ -130,8 +131,8 @@ const spokes = [
 
 .wave-specs {
   position: absolute;
-  top: 103px;
-  left: 155px;
+  top: 110px;
+  left: 46px;
 }
 
 .wave-orbit-art,
@@ -143,13 +144,6 @@ const spokes = [
   pointer-events: none;
 }
 
-.wave-orbit-ring {
-  fill: none;
-  stroke: var(--stack-lime);
-  stroke-width: 6px;
-  filter: drop-shadow(0 0 5px #00aaff) drop-shadow(0 0 3px #00aaff);
-}
-
 .wave-spoke {
   stroke: #47984e;
   stroke-width: 1.5px;
@@ -157,7 +151,6 @@ const spokes = [
 
 .wave-spoke-dot {
   fill: var(--stack-lime);
-  filter: drop-shadow(0 0 5px #75ff00);
 }
 
 .wave-command-center {

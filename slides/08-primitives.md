@@ -24,7 +24,7 @@ import PackageIcon from '~icons/ph/package-fill'
       <div class="primitive-path">.github/agents/*.md</div>
     </div>
     <div class="primitive-item">
-      <div><span class="primitive-name">Skills</span> - Procedural knowledge</div>
+      <div><span class="primitive-name">Skills</span> - Procedural knowledge the agent loads when relevant</div>
       <div class="primitive-path">.github/skills/*/SKILL.md</div>
     </div>
     <div class="primitive-item">
@@ -36,7 +36,7 @@ import PackageIcon from '~icons/ph/package-fill'
       <div class="primitive-path">.github/instructions/*.instructions.md</div>
     </div>
     <div class="primitive-item">
-      <div><span class="primitive-name">Prompts</span> - Reusable task templates invoked as slash commands</div>
+      <div><span class="primitive-name">Prompts</span> - Reusable tasks <em>you</em> invoke as slash commands</div>
       <div class="primitive-path">.github/prompts/*.prompt.md</div>
     </div>
     <div class="primitive-item">
@@ -44,7 +44,11 @@ import PackageIcon from '~icons/ph/package-fill'
       <div class="primitive-path">.github/hooks/*.json</div>
     </div>
     <div class="primitive-item">
-      <div><span class="primitive-name">MCP</span> – Connections to external tools, APIs, and data sources</div>
+      <div><span class="primitive-name">Memory</span> - Repository facts Copilot learns and reuses across sessions</div>
+      <div class="primitive-path primitive-path--settings">Repository → Settings → Copilot → Memory</div>
+    </div>
+    <div class="primitive-item">
+      <div><span class="primitive-name">MCP</span> - Connections to external tools, APIs, and data sources</div>
       <div class="primitive-path">.vscode/mcp.json</div>
     </div>
   </div>
@@ -69,6 +73,7 @@ import PackageIcon from '~icons/ph/package-fill'
 }
 
 .primitive-item {
+  width: max-content;
   margin-bottom: 6px;
   white-space: nowrap;
 }
@@ -79,8 +84,12 @@ import PackageIcon from '~icons/ph/package-fill'
 
 .primitive-path {
   margin-left: 226px;
-  color: #36a9dc;
+  color: var(--deck-muted-text);
   font-size: 20px;
+}
+
+.primitive-path--settings {
+  font-style: italic;
 }
 
 .agent-plugins {

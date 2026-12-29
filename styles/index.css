@@ -3,6 +3,7 @@
   --stack-yellow: #ffcb00;
   --stack-lime: #b0f000;
   --stack-cyan: #00c8ef;
+  --deck-muted-text: #bcc3cd;
   --deck-margin-x: 62px;
   --deck-title-top: 26px;
   --deck-content-top: 126px;
@@ -82,6 +83,7 @@
 
 .deck-footer-email {
   margin-left: auto;
+  color: var(--deck-muted-text);
 }
 
 .deck-footer a {
@@ -223,9 +225,7 @@
   height: 810px;
   overflow: hidden;
   color: #f7fafc;
-  background:
-    radial-gradient(ellipse at 42% 70%, #030c12 0, transparent 53%),
-    var(--stack-background);
+  background: var(--stack-background);
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -357,10 +357,6 @@
   background: #263843;
 }
 
-.devops-foundation .agent-band {
-  background: linear-gradient(rgb(145 230 0 / 75%), rgb(120 189 0 / 75%));
-}
-
 .devops-foundation .governance-foundation {
   position: absolute;
   top: 523.5px;
@@ -428,7 +424,7 @@
   inset: 0;
   border: 1.5px dashed var(--stack-lime);
   border-radius: 15px;
-  background: rgb(132 185 19 / 49%);
+  background: color-mix(in srgb, var(--stack-lime) 12%, transparent);
 }
 
 .agent-card {
@@ -537,12 +533,13 @@
   overflow: visible;
 }
 
-.arrow-halo {
+.agentic-layer-halo {
   stroke: #00beff;
   stroke-width: 13px;
+  filter: blur(5px);
 }
 
-.arrow-shaft {
+.agentic-layer-line {
   stroke: var(--stack-lime);
   stroke-width: 5px;
   stroke-linecap: round;

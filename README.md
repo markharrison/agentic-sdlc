@@ -6,6 +6,8 @@ An editable presentation on Agentic DevSDLC
 
 ## After cloning
 
+Use Node.js 26.13.1 or later in the 26.x series.
+
 ```powershell
 npm install              # installs dependencies
 npm run skills:install   # optional: includes agent skills

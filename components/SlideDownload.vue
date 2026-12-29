@@ -38,5 +38,6 @@ const qrSrc = `data:image/svg+xml,${encodeURIComponent(renderSVG(pdfUrl, { borde
   display: flex;
   align-items: center;
   gap: 6px;
+  color: var(--stack-cyan);
 }
 </style>

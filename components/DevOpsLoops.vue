@@ -17,10 +17,10 @@ const id = useId();
   >
     <desc :id="`${id}-description`">
       The outer lifecycle connects Plan &amp; Design, Code and Test, Build and
-      Test, Release and Deploy, and Operate, with feedback from operations to
-      planning. Inner Development and Production loops are connected by two-way
-      collaboration and continuous integration and delivery. The Production
-      loop also includes Stage and Test.
+      Validate, Release and Deploy, and Operate. Teams observe operations and
+      improve through learning and feedback. Inner Development and Production
+      loops are connected by two-way collaboration and continuous integration
+      and delivery. The Production loop also includes Stage and Test.
     </desc>
     <defs>
       <marker
@@ -93,7 +93,7 @@ const id = useId();
         <tspan x="446" dy="22">Test</tspan>
       </text>
       <text x="319" y="250" class="loop-caption">Collaboration</text>
-      <text x="462" y="120" class="loop-caption" text-anchor="start">Feedback</text>
+      <text x="462" y="120" class="loop-caption" text-anchor="start">Learn &amp; Improve</text>
       <text x="211" y="90" class="loop-stage" text-anchor="end">
         Plan &amp; Design
       </text>
@@ -105,10 +105,11 @@ const id = useId();
         <tspan x="109">Code</tspan>
         <tspan x="109" dy="27">&amp; Test</tspan>
       </text>
+      <text x="515" y="194" class="loop-caption" text-anchor="start">Observe</text>
       <text x="515" y="226" class="loop-stage" text-anchor="start">
         Operate
       </text>
-      <text x="190" y="370" class="loop-stage">Build &amp; Test</text>
+      <text x="190" y="370" class="loop-stage">Build &amp; Validate</text>
       <text x="408" y="374" class="loop-stage" text-anchor="start">
         Release &amp; Deploy
       </text>

@@ -50,13 +50,8 @@ clicks: 11
   <div class="agent-connections" aria-label="Agentic layer connections">
     <div v-click="8" class="agentic-label agentic-details">Agentic layer</div>
     <svg class="connection-lines" viewBox="0 0 1440 810" fill="none" aria-hidden="true">
-      <defs>
-        <filter id="foundation-arrow-glow" filterUnits="userSpaceOnUse" x="32" y="170" width="1384" height="66">
-          <feGaussianBlur stdDeviation="5" />
-        </filter>
-      </defs>
-      <path class="arrow-halo" d="M66 203H1380" filter="url(#foundation-arrow-glow)" />
-      <path class="arrow-shaft" d="M66 203H1380M78 196L66 203L78 210M1368 196L1380 203L1368 210" />
+      <path class="agentic-layer-halo" d="M66 203H1380" />
+      <path class="agentic-layer-line" d="M66 203H1380M78 196L66 203L78 210M1368 196L1380 203L1368 210" />
       <g class="connection-stems">
         <path v-click="8" class="agentic-details" d="M720 155V203" />
         <path d="M720 209V350" />
@@ -97,7 +92,7 @@ clicks: 11
             <div class="tool-card"><carbon-code class="stack-icon" aria-hidden="true" /><span>other dev IDEs</span></div>
             <div v-show="$clicks >= 4" v-click="4" class="tool-card"><StackIcon name="dev-box" /><span>Microsoft DevBox</span></div>
           </div>
-          <div v-show="$clicks >= 4" v-click="4" class="foundation-testing" role="group" aria-label="Build &amp; Test services">
+          <div v-show="$clicks >= 4" v-click="4" class="foundation-testing" role="group" aria-label="Build &amp; Validate services">
             <div class="tool-card"><StackIcon name="playwright" /><span>Microsoft Playwright Testing</span></div>
             <div class="tool-card"><StackIcon name="load-test" /><span>Azure Load Testing</span></div>
             <div class="tool-card"><StackIcon name="chaos" /><span>Azure Chaos Studio</span></div>
@@ -138,9 +133,9 @@ clicks: 11
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="copilot" /><span>GitHub Copilot</span></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="github" /><span>GitHub Codespaces</span></div>
     </section>
-    <section class="foundation-pillar" aria-label="Build &amp; Test">
-      <h2 v-click="1">Build &amp; Test</h2>
-      <div v-show="$clicks < 2" v-click="1" class="tool-card tool-card-span-two" role="group" aria-label="GitHub Actions across Build &amp; Test and Release &amp; Deploy"><StackIcon name="github" /><span>GitHub Actions</span></div>
+    <section class="foundation-pillar" aria-label="Build &amp; Validate">
+      <h2 v-click="1">Build &amp; Validate</h2>
+      <div v-show="$clicks < 2" v-click="1" class="tool-card tool-card-span-two" role="group" aria-label="GitHub Actions across Build &amp; Validate and Release &amp; Deploy"><StackIcon name="github" /><span>GitHub Actions</span></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="github" /><span>GitHub Code Scanning</span></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="github" /><span>GitHub Secrets Protection</span></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="github" /><span>GitHub Code Quality</span></div>
@@ -177,18 +172,24 @@ clicks: 11
     </div>
   </div>
 
-  <svg v-click="11" class="connection-lines" viewBox="0 0 1440 810" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" role="img" aria-label="Outer DevOps loop: from planning through operations, with feedback returning to planning">
+  <svg v-click="11" class="connection-lines" viewBox="0 0 1440 810" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" role="img" aria-label="Outer DevOps loop: from planning through operations, with learning and feedback returning to planning">
     <path d="M314 383H378M368 376L378 383L368 390" />
     <path d="M534 383H598M588 376L598 383L588 390" />
-    <path d="M806 383H870M860 376L870 383L860 390" />
+    <path d="M826 383H870M860 376L870 383L860 390" />
     <path d="M1118 383H1182M1172 376L1182 383L1172 390" />
-    <path d="M1320 383H1384Q1408 383 1408 407V554Q1408 598 1364 598H76Q32 598 32 554V407Q32 383 56 383H90M82 377L90 383L82 389" />
+    <path d="M1320 383H1384Q1408 383 1408 407V554Q1408 598 1364 598H806M634 598H76Q32 598 32 554V407Q32 383 56 383H90M82 377L90 383L82 389" />
+    <path d="M816 591L806 598L816 605" />
+    <text x="720" y="598" class="feedback-label" fill="#fff" stroke="none" text-anchor="middle" dominant-baseline="central">Learn &amp; Improve</text>
   </svg>
 
-  <SpecsToEngineer style="position: absolute; top: 134px; left: 494px; transform: translate(-50%, -50%) scale(0.85)" />
+  <SpecsToEngineer style="position: absolute; top: 134px; left: 462px; transform: translate(-50%, -50%) scale(0.85)" />
 </div>
 
 <style scoped>
+.feedback-label {
+  font-size: 18px;
+}
+
 .agentic-details {
   transition: opacity 450ms ease;
 }
