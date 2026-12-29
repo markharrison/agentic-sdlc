@@ -23,6 +23,7 @@ const qrSrc = `data:image/svg+xml,${encodeURIComponent(renderSVG(pdfUrl, { borde
 .slide-download {
   display: grid;
   gap: 4px;
+  margin-left: calc(var(--deck-margin-x) - 24px);
   border-bottom: 0;
   color: #fff;
   text-decoration: none;
