@@ -35,7 +35,7 @@ const apis = [
 ]
 
 const clientEdge = clientX + boxWidth
-const palette = ['#ffcb00', '#b0f000', '#00c8ef', '#ff8c42', '#e86bff']
+const palette = ['#ffcb00', '#b0f000', '#8fdcff', '#ff8c42', '#e86bff']
 const dashes = ['none', '10 6', '3 6', '16 5 3 5', '22 8']
 
 const tangle = clients.flatMap((client, i) =>
@@ -254,14 +254,14 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
 }
 
 .mcp-links path {
-  stroke: var(--stack-cyan);
+  stroke: var(--deck-link);
   stroke-width: 4;
   opacity: 0;
 }
 
 .tool-flows,
 .tool-arrowhead {
-  fill: var(--stack-cyan);
+  fill: var(--deck-link);
 }
 
 .tool-flows {
@@ -270,12 +270,12 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
 
 .tool-flows path {
   fill: none;
-  stroke: var(--stack-cyan);
+  stroke: var(--deck-link);
   stroke-width: 3;
 }
 
 .connection-plugs {
-  color: var(--stack-cyan);
+  color: var(--deck-link);
 }
 
 .service-title,
@@ -300,7 +300,7 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
 }
 
 .mcp-active .service-types {
-  fill: var(--stack-cyan);
+  fill: var(--deck-link);
 }
 
 .mcp-active .mcp-links path {
@@ -317,7 +317,7 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
 }
 
 .hub-glow {
-  fill: var(--stack-cyan);
+  fill: var(--deck-link);
   opacity: 0;
   transition: opacity 0.6s ease;
 }
@@ -328,7 +328,7 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
 
 .hub-body {
   fill: #0b2a39;
-  stroke: var(--stack-cyan);
+  stroke: var(--deck-link);
   stroke-width: 4;
 }
 
@@ -371,7 +371,7 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
 }
 
 .node-role {
-  fill: var(--stack-cyan);
+  fill: var(--deck-link);
   font-size: 15px;
   opacity: 0;
   transition: opacity 0.6s ease;
@@ -379,7 +379,7 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
 
 .node-role rect {
   fill: #0b2a39;
-  stroke: var(--stack-cyan);
+  stroke: var(--deck-link);
 }
 
 .mcp-active .node-role {
@@ -429,7 +429,7 @@ const mcpToolLinks = [...clientLinks, ...serviceLinks(toolFlowX, 0.63)]
 .usb-icon {
   width: 40px;
   height: 40px;
-  color: var(--stack-cyan);
+  color: var(--deck-link);
 }
 </style>
 

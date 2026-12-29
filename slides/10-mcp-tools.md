@@ -179,7 +179,7 @@ const tools = [
 }
 
 .server .lane-role {
-  color: var(--stack-cyan);
+  color: var(--deck-link);
 }
 
 .client {
@@ -195,10 +195,10 @@ const tools = [
   width: 28px;
   height: 128px;
   transform: translateY(-50%);
-  border: 1px solid var(--stack-cyan);
+  border: 1px solid var(--deck-link);
   border-radius: 999px;
   background: #0b2a39;
-  color: var(--stack-cyan);
+  color: var(--deck-link);
   font-size: 15px;
   line-height: 1;
   writing-mode: vertical-rl;
@@ -249,7 +249,7 @@ const tools = [
 }
 
 .mcp-flow {
-  --flow-color: var(--stack-cyan);
+  --flow-color: var(--deck-link);
 }
 
 .arrow {
@@ -348,7 +348,7 @@ const tools = [
   flex: none;
   width: 52px;
   height: 52px;
-  border: 2px solid var(--stack-cyan);
+  border: 2px solid var(--deck-link);
   border-radius: 50%;
   background: #0b2a39;
 }
@@ -366,8 +366,8 @@ const tools = [
 }
 
 :is(.tools-step-2, .tools-step-3) .tool.chosen {
-  border-color: var(--stack-cyan);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--stack-cyan) 45%, transparent);
+  border-color: var(--deck-link);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--deck-link) 45%, transparent);
 }
 
 .tool-head {
@@ -380,14 +380,14 @@ const tools = [
 .tool-head code,
 .bubble code,
 .arrow-label code {
-  color: var(--stack-cyan);
+  color: var(--deck-link);
   font-family: Consolas, "Liberation Mono", monospace;
 }
 
 .tool-icon {
   width: 18px;
   height: 18px;
-  color: var(--stack-cyan);
+  color: var(--deck-link);
 }
 
 .tool-kind {
@@ -400,7 +400,7 @@ const tools = [
 .tools-step-2 .tool.chosen .tool-kind.action,
 .tools-step-3 .tool.chosen .tool-kind.action {
   color: #0b1014;
-  background: var(--stack-cyan);
+  background: var(--deck-link);
 }
 
 .tool-kind.action {
@@ -410,7 +410,7 @@ const tools = [
 
 .tool-kind.knowledge {
   color: #0b1014;
-  background: var(--stack-cyan);
+  background: var(--deck-link);
 }
 
 .tool-desc {

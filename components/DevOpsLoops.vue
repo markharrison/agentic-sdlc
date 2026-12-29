@@ -98,7 +98,7 @@ const id = useId();
         Plan &amp; Design
       </text>
       <text x="275" y="49" class="loop-caption" text-anchor="start">
-        <tspan x="275">Requirements /</tspan>
+        <tspan x="275">Intent &amp; Goals /</tspan>
         <tspan x="275" dy="18">Specs / Work Items</tspan>
       </text>
       <text x="109" y="211" class="loop-stage" text-anchor="end">

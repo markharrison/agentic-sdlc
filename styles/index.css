@@ -3,6 +3,7 @@
   --stack-yellow: #ffcb00;
   --stack-lime: #b0f000;
   --stack-cyan: #00c8ef;
+  --deck-link: #8fdcff;
   --deck-muted-text: #bcc3cd;
   --deck-margin-x: 62px;
   --deck-title-top: 26px;
@@ -114,7 +115,7 @@
 
 .deck-content .deck-email a,
 .slidev-info-dialog a[href^="mailto:"] {
-  color: var(--stack-cyan);
+  color: var(--deck-link);
   border-bottom: 0;
   text-decoration: none;
 }
@@ -262,6 +263,15 @@
 
 .devops-foundation .tool-card-span-two {
   width: calc(200% + var(--foundation-pillar-gap));
+}
+
+.devops-foundation .tool-card-span-all {
+  width: calc(500% + 4 * var(--foundation-pillar-gap));
+}
+
+.devops-foundation .tool-card-spacer {
+  height: 46px;
+  margin-bottom: 12px;
 }
 
 .devops-foundation .foundation-platform {
@@ -434,13 +444,13 @@
   align-items: center;
   gap: 8px;
   box-sizing: border-box;
-  height: 55px;
-  padding: 6px 9px;
-  border: 4px solid transparent;
+  height: 50px;
+  padding: 4px 9px;
+  border: 2px solid transparent;
   border-radius: 9px;
   background:
     linear-gradient(#004774, #004774) padding-box,
-    linear-gradient(110deg, var(--stack-lime), var(--stack-cyan)) border-box;
+    linear-gradient(110deg, var(--stack-lime), var(--stack-lime)) border-box;
   color: #c9d6e5;
   font-family: Consolas, "Liberation Mono", monospace;
   font-size: 17px;
@@ -457,22 +467,22 @@
 }
 
 .workflow-agent {
-  top: 7px;
+  top: 6px;
   left: 14px;
   width: 188px;
   background:
     linear-gradient(#005027, #005027) padding-box,
-    linear-gradient(110deg, var(--stack-lime), var(--stack-cyan)) border-box;
+    linear-gradient(110deg, var(--stack-lime), var(--stack-lime)) border-box;
 }
 
 .custom-agents {
-  top: 5px;
+  top: 6px;
   left: 368px;
   width: 190px;
 }
 
 .partner-agents {
-  top: 5px;
+  top: 6px;
   left: 564px;
   width: 276px;
   gap: 7px;
@@ -484,11 +494,11 @@
   flex-basis: 37px;
 }
 
-.coding-agent { top: 62px; left: 230px; width: 188px; }
-.review-agent { top: 62px; left: 424px; width: 188px; }
-.quality-agent { top: 62px; left: 618px; width: 188px; }
-.security-agent { top: 62px; left: 812px; width: 188px; }
-.sre-agent { top: 62px; right: 20px; width: 188px; }
+.coding-agent { top: 66px; left: 230px; width: 188px; }
+.review-agent { top: 66px; left: 424px; width: 188px; }
+.quality-agent { top: 66px; left: 618px; width: 188px; }
+.security-agent { top: 66px; left: 812px; width: 188px; }
+.sre-agent { top: 66px; right: 20px; width: 188px; }
 
 .agent-connections {
   position: absolute;
@@ -505,9 +515,8 @@
   transform: translateY(-12px);
 }
 
-.agentic-label,
-.integrations {
-  border: 3px solid transparent;
+.agentic-label {
+  border: 2px solid transparent;
   border-radius: 20px;
 }
 
@@ -521,7 +530,7 @@
   place-items: center;
   background:
     linear-gradient(#0b3539, #0b3539) padding-box,
-    linear-gradient(100deg, var(--stack-lime), var(--stack-cyan)) border-box;
+    linear-gradient(100deg, var(--stack-lime), var(--stack-lime)) border-box;
   font-size: 24px;
 }
 
@@ -557,19 +566,45 @@
 
 .integrations {
   position: absolute;
-  top: 120px;
-  right: 20px;
+  top: 78px;
+  right: 60px;
+  width: 200px;
+}
+
+.integration-plugs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  padding: 0 14px;
+  color: var(--deck-link);
+}
+
+.integration-plugs > svg {
+  display: block;
+  width: 44px;
+  height: 66px;
+  transform: rotate(-24deg);
+}
+
+.integration-plugs > span {
+  font-size: 20px;
+}
+
+.integration-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
-  width: 246px;
-  height: 62px;
-  padding: 8px 20px 8px 25px;
-  background:
-    linear-gradient(#004774, #004774) padding-box,
-    linear-gradient(100deg, var(--stack-lime), var(--stack-cyan)) border-box;
-  font-size: 24px;
+  width: 200px;
+  height: 38px;
+  padding: 2px 16px;
+  border: 2px solid var(--stack-lime);
+  border-radius: 6px;
+  background: #004774;
+  font-size: 19px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .integrations.slidev-vclick-target {
@@ -587,13 +622,13 @@
 }
 
 .mcp-mark .stack-icon {
-  width: 34px;
-  height: 34px;
-  flex-basis: 34px;
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
 }
 
 .mcp-mark small {
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   line-height: 1;
 }

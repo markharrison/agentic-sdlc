@@ -87,7 +87,7 @@ import robotChess from './images/robot-chess.jpg'
 .github-ai-badge {
   display: inline-block;
   padding: 1px 14px 2px;
-  border: 4px solid #8455e6;
+  border: 4px solid var(--stack-lime);
   border-radius: 24px;
   font-size: 22px;
   font-weight: 400;
@@ -126,9 +126,9 @@ import robotChess from './images/robot-chess.jpg'
   width: 48px;
   height: 48px;
   place-items: center;
-  border: 2px solid #8e68ff;
+  border: 2px solid var(--stack-lime);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 25%, #765bff, #38149a 55%, #130d42);
+  background: radial-gradient(circle at 35% 25%, #0b7a3a, #005027 55%, #00240f);
   box-shadow: 0 2px 6px #0009;
   transform: translate(-50%, -50%);
 }

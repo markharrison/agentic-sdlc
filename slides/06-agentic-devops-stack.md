@@ -4,6 +4,10 @@ layout: diagram
 clicks: 11
 ---
 
+<script setup lang="ts">
+import PlugIcon from '~icons/fluent/plug-disconnected-28-filled'
+</script>
+
 ::title::
 
 # The Agentic DevOps Stack
@@ -71,8 +75,11 @@ clicks: 11
   </div>
 
   <div v-click="8" class="integrations agentic-details" aria-label="Integrations">
-    <span>Integrations</span>
-    <span class="mcp-mark"><StackIcon name="mcp" /><small>MCP</small></span>
+    <div class="integration-plugs" aria-hidden="true"><PlugIcon /><PlugIcon /><span>...</span><PlugIcon /></div>
+    <div class="integration-card">
+      <span>Integration(s)</span>
+      <span class="mcp-mark"><StackIcon name="mcp" /><small>MCP</small></span>
+    </div>
   </div>
 
   <div class="foundation-pillars">
@@ -124,17 +131,19 @@ clicks: 11
           <span>Governance, Security and Cost</span>
         </div>
       </div>
+      <div v-show="$clicks < 2" v-click="1" class="tool-card tool-card-span-all" role="group" aria-label="GitHub Repos across all five pillars"><StackIcon name="github" /><span>GitHub Repos</span></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="github" /><span>GitHub Projects</span></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="github" /><span>GitHub Issues</span></div>
     </section>
     <section class="foundation-pillar" aria-label="Code">
       <h2 v-click="1">Code</h2>
-      <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="github" /><span>GitHub Repos</span></div>
+      <div v-show="$clicks < 2" v-click="1" class="tool-card-spacer" aria-hidden="true"></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="copilot" /><span>GitHub Copilot</span></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="github" /><span>GitHub Codespaces</span></div>
     </section>
     <section class="foundation-pillar" aria-label="Build &amp; Validate">
       <h2 v-click="1">Build &amp; Validate</h2>
+      <div v-show="$clicks < 2" v-click="1" class="tool-card-spacer" aria-hidden="true"></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card tool-card-span-two" role="group" aria-label="GitHub Actions across Build &amp; Validate and Release &amp; Deploy"><StackIcon name="github" /><span>GitHub Actions</span></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="github" /><span>GitHub Code Scanning</span></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="github" /><span>GitHub Secrets Protection</span></div>
@@ -142,9 +151,11 @@ clicks: 11
     </section>
     <section class="foundation-pillar" aria-label="Release &amp; Deploy">
       <h2 v-click="1">Release &amp; Deploy</h2>
+      <div v-show="$clicks < 2" v-click="1" class="tool-card-spacer" aria-hidden="true"></div>
     </section>
     <section class="foundation-pillar" aria-label="Operate">
       <h2 v-click="1">Operate</h2>
+      <div v-show="$clicks < 2" v-click="1" class="tool-card-spacer" aria-hidden="true"></div>
       <div v-show="$clicks < 2" v-click="1" class="tool-card"><StackIcon name="github" /><span>GitHub Issues</span></div>
     </section>
   </div>

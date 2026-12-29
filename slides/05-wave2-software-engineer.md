@@ -9,12 +9,19 @@ import AttachmentIcon from '~icons/ph/paperclip'
 import SendIcon from '~icons/ph/paper-plane-right'
 import InstructionsIcon from '~icons/ph/book-bookmark-fill'
 import SkillsIcon from '~icons/ph/head-circuit-fill'
+import PromptsIcon from '~icons/ph/chat-centered-text-fill'
+import HooksIcon from '~icons/ph/webhooks-logo-fill'
+import MemoryIcon from '~icons/ph/brain-fill'
 import ModelsIcon from '~icons/ph/cube-transparent'
 import PlugIcon from '~icons/fluent/plug-disconnected-28-filled'
 
+// Positions follow the dashed primitives connector so the cards form a diagonal.
 const primitives = [
-  { key: 'instructions', label: 'Instruction(s)', icon: InstructionsIcon },
-  { key: 'skills', label: 'Skill(s)', icon: SkillsIcon },
+  { key: 'instructions', label: 'Instruction(s)', icon: InstructionsIcon, top: 272, left: 972 },
+  { key: 'skills', label: 'Skill(s)', icon: SkillsIcon, top: 324, left: 1001 },
+  { key: 'prompts', label: 'Prompt(s)', icon: PromptsIcon, top: 376, left: 1029 },
+  { key: 'hooks', label: 'Hook(s)', icon: HooksIcon, top: 428, left: 1058 },
+  { key: 'memory', label: 'Memory', icon: MemoryIcon, top: 480, left: 1086 },
 ]
 const spokes = [
   { x1: 601, y1: 294, x2: 646, y2: 389, cx: 626, cy: 345 },
@@ -66,33 +73,33 @@ const spokes = [
   </div>
 
   <div v-click="1" class="wave-layer wave-enter-left wave-fleet-layer" role="group" aria-label="Agent fleet">
-    <p class="wave-fleet-description">AI Powered agents operating as teammates<br>automating, optimising and accelerating every<br>stage of the software lifecycle</p>
-    <div class="wave-card-stack wave-agent-stack">
-      <div v-for="offset in [3, 2, 1]" :key="offset" class="wave-card wave-card-back" :style="{ transform: `translate(${-offset * 18}px, ${-offset * 18}px)` }" aria-hidden="true"><StackIcon name="copilot" /></div>
+    <p class="wave-fleet-description">AI Powered agents operating as teammates<br>automating, optimising and accelerating every<br>stage of the software lifecycle.</p>
+    <div class="wave-card-stack wave-compact-stack wave-agent-stack">
+      <div v-for="offset in [3, 2, 1]" :key="offset" class="wave-card wave-card-back" :style="{ transform: `translate(${-offset * 7}px, ${-offset * 5}px)` }" aria-hidden="true"></div>
       <div class="wave-card"><span>Agent(s)</span><StackIcon name="copilot" /></div>
     </div>
     <span class="wave-fleet-label">Agent<br>Fleet</span>
   </div>
 
   <div v-click="2" class="wave-layer wave-enter-left wave-models-layer" role="group" aria-label="Models">
-    <div class="wave-card-stack wave-model-stack">
-      <div v-for="offset in [2, 1]" :key="offset" class="wave-card wave-card-back" :style="{ transform: `translate(${-offset * 16}px, ${-offset * 18}px)` }" aria-hidden="true"></div>
+    <div class="wave-card-stack wave-compact-stack wave-model-stack">
+      <div v-for="offset in [2, 1]" :key="offset" class="wave-card wave-card-back" :style="{ transform: `translate(${-offset * 7}px, ${-offset * 5}px)` }" aria-hidden="true"></div>
       <div class="wave-card"><span>Model(s)</span><ModelsIcon /></div>
     </div>
   </div>
 
   <div v-click="2" class="wave-layer wave-enter-right wave-primitives-layer" role="group" aria-label="Agent primitives and MCP services">
-    <p class="wave-primitives-description">Agent Primitives:<br>The context and rules agents<br>operate with</p>
+    <p class="wave-primitives-description">Agent Primitives:<br>The context and rules agents<br>operate with.</p>
     <svg viewBox="0 0 1440 810" class="wave-primitives-connector" aria-hidden="true">
       <path d="M1103 219L1334 642" />
       <circle cx="1103" cy="219" r="4.5" />
       <circle cx="1334" cy="642" r="4.5" />
     </svg>
-    <div v-for="primitive in primitives" :key="primitive.key" class="wave-card-stack" :class="`wave-${primitive.key}-stack`">
-      <div v-for="offset in [2, 1]" :key="offset" class="wave-card wave-card-back" :style="{ transform: `translate(${-offset * 16}px, ${-offset * 14}px)` }" aria-hidden="true"></div>
+    <div v-for="primitive in primitives" :key="primitive.key" class="wave-card-stack wave-compact-stack" :style="{ top: `${primitive.top}px`, left: `${primitive.left}px` }">
+      <div v-for="offset in [2, 1]" :key="offset" class="wave-card wave-card-back" :style="{ transform: `translate(${-offset * 7}px, ${-offset * 5}px)` }" aria-hidden="true"></div>
       <div class="wave-card"><span>{{ primitive.label }}</span><component :is="primitive.icon" /></div>
     </div>
-    <div class="wave-card wave-integration-card">
+    <div class="wave-card wave-compact-card wave-integration-card">
       <span>Integration(s)</span>
       <span class="wave-mcp-mark"><StackIcon name="mcp" /><small>MCP</small></span>
     </div>
@@ -235,13 +242,13 @@ const spokes = [
   border: 2px solid transparent;
   border-radius: 25px;
   background: linear-gradient(#0b3539, #0b3539) padding-box,
-    linear-gradient(100deg, var(--stack-lime), var(--stack-cyan)) border-box;
+    linear-gradient(100deg, var(--stack-lime), var(--stack-lime)) border-box;
   font-size: 24px;
 }
 
 .wave-software-engineer .wave-fleet-description {
   position: absolute;
-  top: 250px;
+  top: 232px;
   left: 58px;
   margin: 0;
   font-size: 20px;
@@ -264,10 +271,9 @@ const spokes = [
   height: 60px;
   gap: 22px;
   padding: 4px 14px;
-  border: 3px solid transparent;
+  border: 3px solid var(--stack-lime);
   border-radius: 8px;
-  background: linear-gradient(#004774, #004774) padding-box,
-    linear-gradient(105deg, var(--stack-lime), var(--stack-cyan)) border-box;
+  background: #004774;
   font-size: 24px;
   line-height: 1;
   white-space: nowrap;
@@ -286,22 +292,44 @@ const spokes = [
   flex: 0 0 36px;
 }
 
-.wave-agent-stack { top: 404px; left: 152px; }
-.wave-model-stack { top: 652px; left: 210px; }
-.wave-instructions-stack { top: 306px; left: 950px; }
-.wave-skills-stack { top: 427px; left: 1068px; }
+.wave-agent-stack { top: 364px; left: 228px; }
+.wave-model-stack { top: 533px; left: 170px; }
+
+.wave-compact-stack,
+.wave-compact-stack .wave-card,
+.wave-compact-card {
+  width: 200px;
+  height: 38px;
+}
+
+.wave-compact-stack .wave-card,
+.wave-compact-card {
+  justify-content: space-between;
+  padding: 2px 16px;
+  border-width: 2px;
+  border-radius: 6px;
+  font-size: 19px;
+}
+
+.wave-compact-stack .wave-card > svg,
+.wave-compact-stack .wave-card :deep(.stack-icon),
+.wave-compact-card > svg {
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+}
 
 .wave-fleet-label {
   position: absolute;
-  top: 446px;
-  left: 58px;
+  top: 358px;
+  left: 142px;
   font-size: 20px;
   line-height: 1.25;
 }
 
 .wave-software-engineer .wave-primitives-description {
   position: absolute;
-  top: 198px;
+  top: 190px;
   left: 1135px;
   margin: 0;
   color: var(--stack-lime);
@@ -322,9 +350,8 @@ const spokes = [
 
 .wave-integration-card {
   position: absolute;
-  top: 535px;
-  left: 1074px;
-  gap: 24px;
+  top: 534px;
+  left: 1110px;
 }
 
 .wave-mcp-mark {
@@ -335,41 +362,45 @@ const spokes = [
 }
 
 .wave-mcp-mark :deep(.stack-icon) {
-  width: 31px;
-  height: 31px;
-  flex-basis: 31px;
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
 }
 
 .wave-mcp-mark small {
-  font-size: 11px;
+  font-size: 9px;
+  line-height: 1;
 }
 
 .wave-service-plugs {
   position: absolute;
-  top: 599px;
-  left: 1084px;
+  top: 570px;
+  left: 1110px;
   display: flex;
   align-items: center;
-  color: #668fca;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 200px;
+  padding: 0 14px;
+  color: var(--deck-link);
 }
 
 .wave-service-plugs > svg {
   display: block;
-  width: 64px;
-  height: 94px;
+  width: 44px;
+  height: 66px;
   transform: rotate(-24deg);
 }
 
 .wave-service-plugs > span {
-  width: 24px;
-  font-size: 24px;
+  font-size: 20px;
 }
 
 .wave-services {
   position: absolute;
-  top: 706px;
+  top: 642px;
   left: 1105px;
-  color: var(--stack-lime);
+  color: var(--deck-link);
   font-size: 18px;
   line-height: 1.2;
 }

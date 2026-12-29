@@ -6,10 +6,10 @@ import GoalsIcon from '~icons/fluent/target-arrow-24-regular'
 </script>
 
 <template>
-  <div class="specs-to-engineer" role="img" aria-label="Intent and goals lead to a spec and plan for the software engineer">
+  <div class="specs-to-engineer" role="img" aria-label="Intent and goals are captured in a spec for the software engineer">
     <div class="specs-label"><GoalsIcon aria-hidden="true" /><span>Intent &amp; Goals</span></div>
     <ArrowRightIcon class="specs-arrow" aria-hidden="true" />
-    <div class="specs-label"><SpecsIcon aria-hidden="true" /><span>Spec &amp; Plan</span></div>
+    <div class="specs-label"><SpecsIcon aria-hidden="true" /><span>Spec</span></div>
     <ArrowRightIcon class="specs-arrow" aria-hidden="true" />
     <EngineerIcon class="engineer-icon" aria-hidden="true" />
   </div>
